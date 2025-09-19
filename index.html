@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A-Z List of Red Flags in Relationships</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        h1 {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+            color: white;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            padding: 0 20px 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            font-weight: bold;
+            color: #555;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .flag-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .letter {
+            font-weight: bold;
+            color: #e74c3c;
+            min-width: 30px;
+        }
+
+        .description {
+            color: #666;
+        }
+
+        /* Image Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            max-width: 80%;
+            max-height: 80%;
+            position: relative;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .modal img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(255,255,255,0.3);
+        }
+
+        .close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Glow Animation */
+        .glow-effect {
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                filter: hue-rotate(0deg) saturate(1) brightness(1);
+                box-shadow: 0 0 10px rgba(255,107,107,0.5);
+            }
+            to {
+                filter: hue-rotate(360deg) saturate(1.5) brightness(1.2);
+                box-shadow: 0 0 30px rgba(255,107,107,0.8), 0 0 60px rgba(255,107,107,0.3);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            table {
+                font-size: 14px;
+            }
+            
+            th, td {
+                padding: 10px;
+            }
+            
+            .modal-content {
+                max-width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>A-Z List of Red Flags sa Relasyong Tagalog</h1>
+        
+        <div class="table-container">
+            <table id="redFlagsTable">
+                <thead>
+                    <tr>
+                        <th>Letter</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Table content will be populated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Modal for Images -->
+    <div id="imageModal" class="modal">
+        <span class="close">&times;</span>
+        <div class="modal-content">
+            <img id="modalImage" src="" alt="">
+        </div>
+    </div>
+
+    <script>
+        // Red flags data
+        const redFlags = [
+            { letter: 'A', description: 'Abusado', image: 'https://picsum.photos/seed/abusado/600/400.jpg' },
+            { letter: 'B', description: 'Bastos', image: 'https://picsum.photos/seed/bastos/600/400.jpg' },
+            { letter: 'C', description: 'Controlado', image: 'https://picsum.photos/seed/controlado/600/400.jpg' },
+            { letter: 'D', description: 'Dyusko', image: 'https://picsum.photos/seed/dyusko/600/400.jpg' },
+            { letter: 'E', description: 'Envyoso', image: 'https://picsum.photos/seed/envyoso/600/400.jpg' },
+            { letter: 'F', description: 'Flaky', image: 'https://picsum.photos/seed/flaky/600/400.jpg' },
+            { letter: 'G', description: 'Panggigilid', image: 'https://picsum.photos/seed/panggigilid/600/400.jpg' },
+            { letter: 'H', description: 'Hagdanan', image: 'https://picsum.photos/seed/hagdanan/600/400.jpg' },
+            { letter: 'I', description: 'Indiferente', image: 'https://picsum.photos/seed/indiferente/600/400.jpg' },
+            { letter: 'J', description: 'Hugot', image: 'https://picsum.photos/seed/hugot/600/400.jpg' },
+            { letter: 'K', description: 'Kabit', image: 'https://picsum.photos/seed/kabit/600/400.jpg' },
+            { letter: 'L', description: 'Lason', image: 'https://picsum.photos/seed/lason/600/400.jpg' },
+            { letter: 'M', description: 'Manipulatibo', image: 'https://picsum.photos/seed/manipulatibo/600/400.jpg' },
+            { letter: 'N', description: 'Negatibo', image: 'https://picsum.photos/seed/negatibo/600/400.jpg' },
+            { letter: 'O', description: 'Obsesibo', image: 'https://picsum.photos/seed/obsesibo/600/400.jpg' },
+            { letter: 'P', description: 'Pagmamataas', image: 'https://picsum.photos/seed/pagmamataas/600/400.jpg' },
+            { letter: 'Q', description: 'Mapanghihimasok', image: 'https://picsum.photos/seed/mapanghihimasok/600/400.jpg' },
+            { letter: 'R', description: 'Reckless', image: 'https://picsum.photos/seed/reckless/600/400.jpg' },
+            { letter: 'S', description: 'Lihim', image: 'https://picsum.photos/seed/lihim/600/400.jpg' },
+            { letter: 'T', description: 'Tamad', image: 'https://picsum.photos/seed/tamad/600/400.jpg' },
+            { letter: 'U', description: 'Utang na loob', image: 'https://picsum.photos/seed/utangnaloub/600/400.jpg' },
+            { letter: 'V', description: 'Pananalita', image: 'https://picsum.photos/seed/pananalita/600/400.jpg' },
+            { letter: 'W', description: 'Pinaglalaban', image: 'https://picsum.photos/seed/pinaglalaban/600/400.jpg' },
+            { letter: 'X', description: 'Xenophobiko', image: 'https://picsum.photos/seed/xenophobiko/600/400.jpg' },
+            { letter: 'Y', description: 'Sigaw', image: 'https://picsum.photos/seed/sigaw/600/400.jpg' },
+            { letter: 'Z', description: 'Walang pananagutan', image: 'https://picsum.photos/seed/walangpananagutan/600/400.jpg' }
+        ];
+
+        // Populate table
+        function populateTable() {
+            const tbody = document.querySelector('#redFlagsTable tbody');
+            redFlags.forEach(flag => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><span class="letter">${flag.letter}</span></td>
+                    <td>${flag.description}</td>
+                `;
+                
+                // Add click event
+                row.addEventListener('click', () => showImage(flag));
+                tbody.appendChild(row);
+            });
+        }
+
+        // Show image modal
+        function showImage(flag) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            
+            modal.style.display = 'flex';
+            modalImg.src = flag.image;
+            modalImg.alt = flag.description;
+            
+            // Apply glow effect
+            modalImg.classList.add('glow-effect');
+            
+            // Play voice narration
+            speakText(`Red Flag ${flag.letter}: ${flag.description}`);
+        }
+
+        // Close modal
+        document.querySelector('.close').addEventListener('click', () => {
+            document.getElementById('imageModal').style.display = 'none';
+            document.getElementById('modalImage').classList.remove('glow-effect');
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', (event) => {
+            const modal = document.getElementById('imageModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+                document.getElementById('modalImage').classList.remove('glow-effect');
+            }
+        });
+
+        // Text-to-speech function
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'tl-PH'; // Tagalog language code
+                utterance.rate = 0.8; // Slightly slower for better understanding
+                speechSynthesis.speak(utterance);
+            } else {
+                console.log('Speech synthesis not supported in this browser.');
+            }
+        }
+
+        // Initialize table on load
+        document.addEventListener('DOMContentLoaded', populateTable);
+    </script>
+</body>
+</html>
